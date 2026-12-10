@@ -1,0 +1,100 @@
+{
+  "_comment": "SYNTHETIC data only. Simulates a nightly delinquency extract from a consumer lender's legacy loan-servicing system: current (v2) and legacy (v1) column layouts, a re-sent row, a corrected row after a payment posted, and bad data. Emails use reserved example domains; phone numbers use 555-01xx.",
+  "records": [
+    {"account_number": "ACC-00012034", "borrower_name": "DOE, JANE M", "email": " Jane.Doe@Example.com ", "mobile_phone": "(415) 555-0134",
+     "address1": "1200 Harrison St Apt 4", "city": "Oakland", "state": "California", "zip": "94612", "ssn4": "xxx-xx-4821",
+     "birth_date": "03/07/1984", "total_due": "$4,812.55", "principal": "4,100.00", "interest": "512.55", "fees": "200",
+     "orig_creditor": "Cobalt Bay Lending", "product": "PL", "chargeoff_dt": "2026-06-30", "first_delinq_dt": "01/15/2026",
+     "sms_opt_out": "N", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"Acct #": "0001-2034", "Borrower": "jane m doe", "E-mail": "jane.doe@example.com", "Cell Ph": "415.555.0134",
+     "Street": "1200 Harrison St Apt 4", "City/State/Zip": "Oakland, CA 94612", "SSN Last 4": "4821", "DOB": "1984-03-07",
+     "Balance": 4812.55, "Principal Bal": "$4,100.00", "Int Bal": "512.55", "Fee Bal": "200.00",
+     "Orig Creditor": "COBALT BAY LENDING", "Prod Code": "personal loan", "CO Date": "6/30/2026", "FDD": "2026-01-15",
+     "SMS Opt Out": "no", "Atty": "N", "Dispute": "N", "BK": ""},
+
+    {"account_number": "ACC-00012101", "borrower_name": "Reyes, Marco", "email": "marco.reyes@example.net", "mobile_phone": "602-555-0118",
+     "address1": "88 W Camelback Rd", "city": "Phoenix", "state": "AZ", "zip": "85013", "ssn4": "3307",
+     "birth_date": "1990-11-02", "total_due": "$2,145.00", "principal": "1,980.00", "interest": "165.00", "fees": "0",
+     "orig_creditor": "Cobalt Bay Lending", "product": "CC", "chargeoff_dt": "2026-05-31", "first_delinq_dt": "2025-12-01",
+     "sms_opt_out": "N", "atty_rep": "Y", "dispute": "", "bk_chapter": ""},
+
+    {"Acct #": "12155", "Borrower": "WASHINGTON, ALICIA", "E-mail": "a.washington@example.org", "Cell Ph": "512 555 0147",
+     "Street": "401 Congress Ave", "City/State/Zip": "Austin, Texas 78701-1234", "SSN Last 4": "xxx-xx-9012", "DOB": "7-Mar-1979",
+     "Balance": "$6,020.10", "Principal Bal": "5,400.00", "Int Bal": "570.10", "Fee Bal": "50.00",
+     "Orig Creditor": "Cobalt Bay Lending", "Prod Code": "INST", "CO Date": "04/30/2026", "FDD": "11/20/2025",
+     "SMS Opt Out": "N", "Atty": "N", "Dispute": "OPEN", "BK": ""},
+
+    {"account_number": "ACC-00012190", "borrower_name": "Kowalski, Peter J", "email": "pkowalski@example.com", "mobile_phone": "+1 303 555 0166",
+     "address1": "1550 Larimer St", "city": "Denver", "state": "co", "zip": "80202", "ssn4": "6654",
+     "birth_date": "1968-02-14", "total_due": "1,310.75", "principal": "1,200.00", "interest": "110.75", "fees": "N/A",
+     "orig_creditor": "Cobalt Bay Lending", "product": "card", "chargeoff_dt": "2026-03-31", "first_delinq_dt": "2025-10-05",
+     "sms_opt_out": "N", "atty_rep": "N", "dispute": "N", "bk_chapter": "Ch. 7"},
+
+    {"account_number": "ACC-00012233", "borrower_name": "Nguyen, Linh", "email": "linh.nguyen@example.com", "mobile_phone": "(305) 555-0129",
+     "address1": "200 Biscayne Blvd Way", "address2": "Unit 1702", "city": "Miami", "state": "FL", "zip": "33131", "ssn4": "2290",
+     "birth_date": "1995-08-21", "total_due": "$980.00", "principal": "900.00", "interest": "80.00", "fees": "0.00",
+     "orig_creditor": "Cobalt Bay Lending", "product": "POS", "chargeoff_dt": "", "first_delinq_dt": "2026-08-14",
+     "sms_opt_out": "Y", "atty_rep": "N", "dispute": "N", "bk_chapter": ""},
+
+    {"Acct #": "ACC 12250", "Borrower": "BROOKS, DANIEL", "E-mail": "dan.brooks@example.net", "Cell Ph": "(212) 555-0193",
+     "Street": "3010 Adams Ave", "City/State/Zip": "San Diego, CA 92116", "SSN Last 4": "5518", "DOB": "05/30/1987",
+     "Balance": "3,640.00", "Principal Bal": "3,300.00", "Int Bal": "290.00", "Fee Bal": "50",
+     "Orig Creditor": "Cobalt Bay Lending", "Prod Code": "PL", "CO Date": "2026-07-31", "FDD": "2026-02-01",
+     "SMS Opt Out": "N", "Atty": "N", "Dispute": "N", "BK": ""},
+
+    {"account_number": "ACC-00012302", "borrower_name": "Patel, Ravi", "email": "ravi.patel@example.com", "mobile_phone": "650-555-0101",
+     "address1": "500 El Camino Real", "city": "Palo Alto", "state": "CA", "zip": "94301", "ssn4": "1180",
+     "birth_date": "1982-09-09", "total_due": "$3,250.00", "principal": "2,900.00", "interest": "210.40", "fees": "75.00",
+     "orig_creditor": "Cobalt Bay Lending", "product": "PL", "chargeoff_dt": "2026-06-30", "first_delinq_dt": "2026-01-02",
+     "sms_opt_out": "N", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"Acct #": "12347", "Borrower": "OKAFOR, GRACE", "E-mail": "grace.okafor@example.org", "Cell Ph": "404-555-0172",
+     "Street": "75 Peachtree Pl NE", "City/State/Zip": "Atlanta, GA 30309", "SSN Last 4": "7034", "DOB": "1991-04-18",
+     "Balance": "2,005.00", "Principal Bal": "1,850.00", "Int Bal": "155.00", "Fee Bal": "0",
+     "Orig Creditor": "Cobalt Bay Lending", "Prod Code": "CC", "CO Date": "2025-02-01", "FDD": "2025-08-10",
+     "SMS Opt Out": "N", "Atty": "N", "Dispute": "N", "BK": ""},
+
+    {"account_number": "ACC-00012390", "borrower_name": "Schmidt, Hannah", "email": "hannah.schmidt@example.com", "mobile_phone": "510-555-0155",
+     "address1": "2100 Telegraph Ave", "city": "Berkeley", "state": "CF", "zip": "94704", "ssn4": "8841",
+     "birth_date": "1999-12-01", "total_due": "$720.00", "principal": "650.00", "interest": "70.00", "fees": "0",
+     "orig_creditor": "Cobalt Bay Lending", "product": "POS", "chargeoff_dt": "", "first_delinq_dt": "2026-09-01",
+     "sms_opt_out": "N", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"account_number": "ACC-00012411", "borrower_name": "Martin, Chloe", "email": "chloe.martin@example.net", "mobile_phone": "(206) 555-0140",
+     "address1": "1301 2nd Ave", "city": "Seattle", "state": "WA", "zip": "98101", "ssn4": "4402",
+     "birth_date": "1986-06-25", "total_due": "$5,500.00", "principal": "5,000.00", "interest": "450.00", "fees": "50.00",
+     "orig_creditor": "Cobalt Bay Lending", "product": "AUTO", "chargeoff_dt": "2026-07-31", "first_delinq_dt": "2026-02-10",
+     "sms_opt_out": "N", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"account_number": "ACC-00012455", "borrower_name": "O'BRIEN, SEAN", "email": "sean.obrien@example.com", "mobile_phone": "617.555.0108",
+     "address1": "45 Commonwealth Ave", "city": "Boston", "state": "Mass.", "zip": "2134", "ssn4": "xxx-xx-3961",
+     "birth_date": "19780412", "total_due": "$1,775.30", "principal": "1,600.00", "interest": "150.30", "fees": "25",
+     "orig_creditor": "COBALT BAY LENDING", "product": "Visa Sig", "chargeoff_dt": "2026-05-31", "first_delinq_dt": "2025-12-15",
+     "sms_opt_out": "no", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"Acct #": "12480", "Borrower": "lee, min-jun", "E-mail": "MINJUN.LEE@EXAMPLE.ORG", "Cell Ph": "555-01", "Home Ph": "(206) 555-0177",
+     "Street": "900 Pine St", "City/State/Zip": "Seattle, WA 98101", "SSN Last 4": "2047", "DOB": "Jan 9, 1993",
+     "Balance": "890.00", "Principal Bal": "800.00", "Int Bal": "90.00", "Fee Bal": "",
+     "Orig Creditor": "Cobalt Bay Lending", "Prod Code": "bnpl", "CO Date": "", "FDD": "2026-07-22",
+     "SMS Opt Out": "", "Atty": "", "Dispute": "", "BK": ""},
+
+    {"account_number": "ACC-00012411", "borrower_name": "Martin, Chloe", "email": "chloe.martin@example.net", "mobile_phone": "(206) 555-0140",
+     "address1": "1301 2nd Ave", "city": "Seattle", "state": "WA", "zip": "98101", "ssn4": "4402",
+     "birth_date": "1986-06-25", "total_due": "$4,750.00", "principal": "4,250.00", "interest": "450.00", "fees": "50.00",
+     "orig_creditor": "Cobalt Bay Lending", "product": "AUTO", "chargeoff_dt": "2026-07-31", "first_delinq_dt": "2026-02-10",
+     "sms_opt_out": "N", "atty_rep": "", "dispute": "", "bk_chapter": ""},
+
+    {"account_number": "ACC-00012502", "borrower_name": "Lopez, Maria Elena", "email": "MARIA.LOPEZ@EXAMPLE.ORG", "mobile_phone": "312-555-0161",
+     "alt_phone": "N/A", "address1": "233 S Wacker Dr", "city": "chicago", "state": "IL", "zip": "60606-6306", "ssn4": "5576",
+     "birth_date": "1975-10-03", "total_due": "$12,480.00", "principal": "11,200.00", "interest": "1,180.00", "fees": "100.00",
+     "orig_creditor": "Cobalt Bay Lending", "product": "auto loan", "chargeoff_dt": "2026-04-30", "first_delinq_dt": "2025-11-01",
+     "sms_opt_out": "N", "atty_rep": "N", "dispute": "N", "bk_chapter": ""},
+
+    {"Acct #": "0001-2530", "Borrower": "Friedman, Noah", "E-mail": "noah.friedman@example.com", "Cell Ph": "+1 (718) 555-0188",
+     "Street": "150 Court St", "City/State/Zip": "Brooklyn, NY 11201", "SSN Last 4": "xxx-xx-7781", "DOB": "Jun 4, 1983",
+     "Balance": "$2,260.00", "Principal Bal": "2,000.00", "Int Bal": "260.00", "Fee Bal": "N/A",
+     "Orig Creditor": "Cobalt Bay Lending", "Prod Code": "credit card", "CO Date": "2026-06-30", "FDD": "2026-01-05",
+     "SMS Opt Out": "N", "Atty": "N", "Dispute": "closed", "BK": "N"}
+  ]
+}

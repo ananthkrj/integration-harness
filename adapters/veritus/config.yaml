@@ -1,0 +1,33 @@
+# Veritus adapter: onboarding a consumer lender's delinquent portfolio onto Veritus AI collections outreach.
+company: Veritus
+vertical: Fintech collections (AI voice/SMS)
+customer: Cobalt Bay Lending (synthetic)
+scenario: Day-1 onboarding of a consumer lender's delinquent accounts onto Veritus AI collections agents
+source_system: legacy loan-servicing delinquency extract
+record_noun: account
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [external_id]   # lender's loan account number -> Veritus `externalId`
+
+platform:
+  name: Veritus API (mock)
+  base_url: https://mock.veritus.invalid/v1
+  docs_note: >-
+    Mirrors Veritus's public API (POST /customers, PATCH /customers/ext-{externalId}). Customer endpoints have no
+    idempotency key or upsert (a duplicate create returns 409), so the harness's SHA-256 ledger decides create vs patch.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Slack
+  target: "#collections-ops"
+  live_env_var: SLACK_WEBHOOK_URL
+
+# commit_then_timeout is 0 on purpose: Veritus customer endpoints don't honor an Idempotency-Key, so the mock
+# must not pretend a timed-out create can be safely replayed by key.
+faults:
+  rate_limit: 0.2
+  unavailable: 0.15
+  commit_then_timeout: 0.0
+  retry_after_s: 0.4

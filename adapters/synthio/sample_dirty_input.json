@@ -1,0 +1,98 @@
+{
+  "_comment": "SYNTHETIC data only. Simulates an HCP target-list export from a biopharma's legacy CRM: current (v2) and legacy (v1) column layouts, a re-sent row, a corrected row after an HCP moved practices, and bad data. NPIs are synthetic but pass the NPI check digit (except the one that must fail); emails use reserved example domains; phones use 555-01xx.",
+  "records": [
+    {"npi": "1104332188", "hcp_name": "PATEL, ANJALI MD", "specialty": "Cardiology", "address1": "450 Sutter St Ste 1200",
+     "city": "San Francisco", "state": "CA", "zip": "94108", "phone": "(415) 555-0123", "email": "Anjali.Patel@Example.com",
+     "territory_id": "T-WEST-101", "tier": "Tier 1", "rx_decile": "D9", "license_no": "A123456", "license_state": "CA",
+     "license_exp": "2027-08-31", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "11/18/2026", "last_call_channel": "In-person"},
+
+    {"NPI #": "110-433-2188", "Physician": "Anjali Patel, M.D.", "Degree": "", "Spec": "207RC0000X",
+     "Addr": "450 Sutter St Ste 1200", "City/St/Zip": "San Francisco, CA 94108", "Office Ph": "415.555.0123",
+     "Email Address": "ANJALI.PATEL@EXAMPLE.COM", "Terr": "west-101", "Tier": "1", "Decile": "9", "Lic #": "a123456",
+     "Lic St": "ca", "Lic Exp": "08/31/2027", "No Email": "", "Access": "open", "KOL": "", "Last Detail": "2026-11-18",
+     "Channel": "F2F"},
+
+    {"npi": "1196001337", "hcp_name": "Lindqvist, Erik DO", "specialty": "FM", "address1": "1 S Prospect St",
+     "city": "Burlington", "state": "Vermont", "zip": "5401", "phone": "802-555-0144", "email": "e.lindqvist@example.org",
+     "territory_id": "T-NE-201", "tier": "Tier 2", "rx_decile": "6", "license_no": "042.0098765", "license_state": "VT",
+     "license_exp": "2028-11-30", "email_opt_out": "N", "access_status": "Appointment only", "kol_flag": "",
+     "last_call_date": "2026-10-02", "last_call_channel": "virtual"},
+
+    {"NPI #": "1890838638", "Physician": "WASHINGTON, DENISE M MD", "Degree": "MD", "Spec": "Rheum",
+     "Addr": "251 E Huron St", "City/St/Zip": "Chicago, IL 60611", "Office Ph": "(312) 555-0170",
+     "Email Address": "dwashington@example.net", "Terr": "T-MW-301", "Tier": "A", "Decile": "10", "Lic #": "036-112233",
+     "Lic St": "IL", "Lic Exp": "7/31/2028", "No Email": "N", "Access": "Open", "KOL": "Y", "Last Detail": "Sep 9, 2026",
+     "Channel": "Zoom"},
+
+    {"npi": "1794026546", "hcp_name": "Okafor, Grace MD", "specialty": "endo", "address1": "1365 Clifton Rd NE",
+     "city": "atlanta", "state": "GA", "zip": "30322", "phone": "404-555-0172", "email": "grace.okafor@example.com",
+     "territory_id": "T-SE-401", "tier": "Tier 1", "rx_decile": "D8", "license_no": "MD067890", "license_state": "GA",
+     "license_exp": "06/30/2026", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-11-30", "last_call_channel": "in person"},
+
+    {"npi": "1235116153", "hcp_name": "Ramirez, Luis MD", "specialty": "med onc", "address1": "6565 Fannin St",
+     "city": "Houston", "state": "TX", "zip": "77030", "phone": "+1 713 555 0108", "email": "LRAMIREZ@EXAMPLE.ORG",
+     "territory_id": "T-SW-501", "tier": "Tier 1", "rx_decile": "10", "license_no": "Q4455", "license_state": "TX",
+     "license_exp": "2027-05-31", "email_opt_out": "Y", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-11-12", "last_call_channel": "phone"},
+
+    {"NPI #": "1594078168", "Physician": "FOSTER, HANNAH MD", "Degree": "MD", "Spec": "neuro",
+     "Addr": "3181 SW Sam Jackson Park Rd", "City/St/Zip": "Portland, OR 97239", "Office Ph": "503-555-0139",
+     "Email Address": "h.foster@example.com", "Terr": "T-WEST-101", "Tier": "2", "Decile": "7", "Lic #": "MD-201234",
+     "Lic St": "OR", "Lic Exp": "2027-12-31", "No Email": "N", "Access": "No See", "KOL": "N", "Last Detail": "2026-08-20",
+     "Channel": "Teams"},
+
+    {"npi": "1234567890", "hcp_name": "Brooks, Avery MD", "specialty": "Cardiology", "address1": "2100 Webster St",
+     "city": "San Francisco", "state": "CA", "zip": "94115", "phone": "415-555-0111", "email": "abrooks@example.com",
+     "territory_id": "T-WEST-101", "tier": "Tier 2", "rx_decile": "5", "license_no": "G654321", "license_state": "CA",
+     "license_exp": "2028-01-31", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-11-01", "last_call_channel": "In-person"},
+
+    {"NPI #": "1184959314", "Physician": "Schmidt, Paul MD", "Degree": "MD", "Spec": "207XX0000X",
+     "Addr": "200 Lothrop St", "City/St/Zip": "Pittsburgh, PA 15213", "Office Ph": "412-555-0181",
+     "Email Address": "pschmidt@example.org", "Terr": "T-NE-201", "Tier": "3", "Decile": "4", "Lic #": "MD445566",
+     "Lic St": "PA", "Lic Exp": "2027-12-31", "No Email": "N", "Access": "Open", "KOL": "N", "Last Detail": "2026-09-15",
+     "Channel": "F2F"},
+
+    {"npi": "1034131643", "hcp_name": "Chen, Wei MD", "specialty": "GI", "address1": "500 University Ave",
+     "city": "Palo Alto", "state": "CA", "zip": "94301", "phone": "650-555-0101", "email": "wei.chen@example.com",
+     "territory_id": "T-WEST-101", "tier": "Tier 2", "rx_decile": "6", "license_no": "A778899", "license_state": "CA",
+     "license_exp": "2027-03-31", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "03/15/2061", "last_call_channel": "In-person"},
+
+    {"npi": "1752553416", "hcp_name": "Okonkwo, Chidi DO", "specialty": "Internal Medicine", "address1": "1100 9th Ave",
+     "city": "Seattle", "state": "WA", "zip": "98101", "phone": "(206) 555-0140", "email": "chidi.okonkwo@example.net",
+     "territory_id": "T-WEST-102", "tier": "Tier 2", "rx_decile": "7", "license_no": "OP60123456", "license_state": "WA",
+     "license_exp": "2028-04-30", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-10-21", "last_call_channel": "In-person"},
+
+    {"NPI #": "1928327646", "Physician": "Maria Garcia, PA-C", "Degree": "", "Spec": "PA", "Addr": "1111 E McDowell Rd",
+     "City/St/Zip": "Phoenix, AZ 85006", "Office Ph": "555-01", "Email Address": "", "Terr": "T-SW-501", "Tier": "3",
+     "Decile": "", "Lic #": "PA-5544", "Lic St": "AZ", "Lic Exp": "2028-02-29", "No Email": "", "Access": "Open",
+     "KOL": "", "Last Detail": "N/A", "Channel": ""},
+
+    {"npi": "1835030564", "hcp_name": "Kim, Daniel", "credentials": "M.D.", "specialty": "gi", "address1": "675 N St Clair St",
+     "city": "CHICAGO", "state": "il", "zip": "60611-2923", "phone": "312.555.0162", "email": "daniel.kim@example.com",
+     "territory_id": "T-MW-301", "tier": "Tier 2", "rx_decile": "D7", "license_no": "036-998877", "license_state": "IL",
+     "license_exp": "2027-07-31", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-11-25", "last_call_channel": "In-person"},
+
+    {"npi": "1752553416", "hcp_name": "Okonkwo, Chidi DO", "specialty": "Internal Medicine", "address1": "1229 Madison St Ste 900",
+     "city": "Seattle", "state": "WA", "zip": "98104", "phone": "(206) 555-0186", "email": "chidi.okonkwo@example.net",
+     "territory_id": "T-WEST-102", "tier": "Tier 2", "rx_decile": "7", "license_no": "OP60123456", "license_state": "WA",
+     "license_exp": "2028-04-30", "email_opt_out": "N", "access_status": "Open", "kol_flag": "N",
+     "last_call_date": "2026-10-21", "last_call_channel": "In-person"},
+
+    {"npi": "1413953765", "hcp_name": "Nguyen, Thanh-Ha DO", "specialty": "pulm", "address1": "1611 NW 12th Ave",
+     "city": "Miami", "state": "FL", "zip": "33136", "phone": "305-555-0129", "email": "th.nguyen@example.org",
+     "territory_id": "T-SE-401", "tier": "Tier 3", "rx_decile": "3", "license_no": "OS12345", "license_state": "FL",
+     "license_exp": "2028-03-31", "email_opt_out": "N", "access_status": "No See", "kol_flag": "N",
+     "last_call_date": "", "last_call_channel": ""},
+
+    {"NPI #": "1928374655", "Physician": "ROSEN, LEAH MD", "Degree": "MD", "Spec": "Derm", "Addr": "1601 Trinity St",
+     "City/St/Zip": "Austin, TX 78712", "Office Ph": "(512) 555-0147", "Email Address": "leah.rosen@example.com",
+     "Terr": "t-sw-501", "Tier": "Tier 2", "Decile": "8", "Lic #": "R9988", "Lic St": "TX", "Lic Exp": "Nov 30, 2027",
+     "No Email": "no", "Access": "Open", "KOL": "N", "Last Detail": "12/01/2026", "Channel": "In Person"}
+  ]
+}
