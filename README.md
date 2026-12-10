@@ -35,13 +35,6 @@ flowchart LR
 
 ## Adapters
 
-| Adapter | Scenario |
-|---|---|
-| [`commure`](adapters/commure) | Outpatient medical group onboarding onto Commure RCM. Legacy practice-management export → FHIR R4 transaction Bundles (Patient, Coverage, Encounter, Claim) with conditional create/update → claim-scrub flags (prior auth, modifier 25, MBI format, unmapped payer, eligibility) routed to a Slack billing work queue with minimum-necessary PHI. |
-
-| [`veritus`](adapters/veritus) | Consumer lender onboarding its delinquent portfolio onto Veritus AI collections agents. Legacy loan-servicing extract → Veritus `POST /customers` / `PATCH /customers/ext-{externalId}` (customer endpoints have no idempotency key or upsert, so the ledger decides create vs patch) → pre-outreach compliance flags (attorney representation, open dispute, bankruptcy stay, SMS opt-out, call-window time-zone mismatch) routed to Slack with no SSN/DOB/contact data. |
-| [`synthio`](adapters/synthio) | Biopharma field team onboarding its HCP universe for Synthio Labs' Jarvis/Ather agents. Legacy CRM target-list export → NPI check-digit + NUCC taxonomy validation, credentials parsed out of names, territory alignment → illustrative HCP-profile ingestion API (no public API docs) → commercial-compliance flags (PDMA sample eligibility, state gift laws, KOL firewall, approved-email opt-out, territory misalignment) routed to a Slack data-stewardship queue. |
-
-New adapter: copy `adapters/_template/`, or use [`ADAPTER_PROMPT.md`](ADAPTER_PROMPT.md).
+Each company lives in `adapters/<company>/` with its own README. New adapter: copy `adapters/_template/`, or use [`ADAPTER_PROMPT.md`](ADAPTER_PROMPT.md).
 
 All sample data is synthetic. Platform APIs are mocked: no prospect credentials or customer data are used.
