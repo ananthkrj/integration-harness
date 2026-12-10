@@ -1,0 +1,32 @@
+# Commure adapter: onboarding an outpatient medical group onto Commure's AI-native RCM.
+company: Commure
+vertical: Healthcare RCM
+customer: Alder Creek Medical Group (synthetic)
+scenario: Day-1 onboarding of a multi-site outpatient group onto Commure RCM
+source_system: legacy practice-management nightly export
+record_noun: encounter
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [encounter_id]   # stable business key from the customer's PM system
+
+platform:
+  name: Commure RCM (mock)
+  base_url: https://mock.commure.invalid/fhir
+  docs_note: >-
+    Commure's public FHIR API (api.commure.com/fhir) is read-only R4/US Core 6.1, so writes are
+    modeled as FHIR R4 transaction Bundles against a mock ingestion endpoint.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Slack
+  target: "#rcm-workqueue"
+  live_env_var: SLACK_WEBHOOK_URL
+
+# Deterministic fault injection on the mock platform (seeded) to exercise retry paths.
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4

@@ -1,0 +1,30 @@
+# Copy this folder to adapters/<company>/ and fill in. See ADAPTER_PROMPT.md.
+company: Acme
+vertical: Logistics            # shown in the header, e.g. "Healthcare RCM", "Fintech KYB", "Construction"
+customer: Example Customer Co (synthetic)
+scenario: Day-1 onboarding of <customer type> onto Acme
+source_system: legacy <system> export     # where the messy data comes from
+record_noun: shipment                     # used in logs: "16 raw shipments"
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [shipment_id]               # the customer's stable business key (post-normalization)
+
+platform:
+  name: Acme API (mock)
+  base_url: https://mock.acme.invalid
+  docs_note: >-
+    One honest line about what you modeled from their public docs (and what is mocked).
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Slack                             # or HubSpot / NetSuite / Salesforce ...
+  target: "#ops-queue"
+  live_env_var: SLACK_WEBHOOK_URL
+
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4

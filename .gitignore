@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# harness runtime output
+out/
+node_modules/
+
+# ---- private / never publish ----
+# personal study guide + outreach plan
+DESIGN.md
+# private notes, email drafts, per-company outreach tracking
+notes/
+private/
+*.private.md
+# secrets (live Slack webhook etc.); keep an example file shareable
+.env.*
+!.env.example
+# local Claude Code settings / session state
+.claude/
+CLAUDE.local.md
+# Loom recordings / screenshots
+*.mp4
+*.mov
+*.webm
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
+# typegen temp file (only exists mid-run)
+*.schema.json

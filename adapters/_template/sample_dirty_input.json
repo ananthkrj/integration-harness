@@ -1,0 +1,6 @@
+{
+  "_comment": "SYNTHETIC data only. ~12-16 records: 2 column layouts, 1 exact re-send in the other layout, 1 corrected re-send, 3 rows that must be quarantined, and several that trigger platform-side flags.",
+  "records": [
+    {"shipment_id": "SHP-1001", "Customer Name": "ACME, INC.", "ship_date": "03/07/2026", "weight": "1,200 lbs"}
+  ]
+}

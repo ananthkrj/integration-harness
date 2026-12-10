@@ -1,0 +1,85 @@
+{
+  "_comment": "SYNTHETIC data only. Simulates a nightly export from a legacy practice-management system with two column layouts (v1 legacy, v2 current), re-sent rows, corrections, and bad data.",
+  "records": [
+    {"encounter_id": "ENC-24001", "mrn": "MRN 0045821", "patient_name": "DOE, JANE", "dob": "03/07/1984", "sex": "F",
+     "phone": "(415) 555-0134", "payer": "BCBS CA", "member_id": "xyz 123456789", "date_of_service": "2026-12-01",
+     "rendering_npi": "1928374655", "diagnoses": "e119, I10",
+     "lines": [{"code": "99214", "units": "1", "charge": "$185.00"}, {"code": "83036", "units": 1, "charge": "45"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"EncID": "ENC-24002", "Chart No": "45907", "PatientName": "marcus o'NEIL", "DOB": "1979-3-7", "Gender": "male",
+     "Phone": "415.555.0199", "Ins": "aetna ppo", "InsID": "W 1234 5678 9", "DOS": "12/02/2026",
+     "RenderingNPI": "1543982767", "DxCodes": "M5450", "Procedures": "99213 x1 @ $120.00; 72148 x1 @ $1,450.00",
+     "Location": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24003", "mrn": "00051234", "patient_name": "Hernandez, Rosa M", "dob": "7-Mar-1948",
+     "sex": "female", "phone": "+1 (510) 555-0172", "payer": "Medicare Part B", "member_id": "1EG4-TE5-MK73",
+     "date_of_service": "2026-12-02", "rendering_npi": "1765432103", "diagnoses": "I10;E78.5;Z00.00",
+     "lines": [{"code": "G0439", "charge": "$175.00"}, {"code": "99214-25", "units": "1", "charge": "185"}],
+     "facility": "Alder Creek - San Leandro"},
+
+    {"encounter_id": "ENC-24004", "mrn": "52210", "patient_name": "Chen, Wei", "dob": "1991-11-23", "sex": "M",
+     "phone": "510-555-0123", "payer": "United Healthcare", "member_id": "UHC998877", "date_of_service": "2026-12-03",
+     "rendering_npi": "1928374655", "diagnoses": "J069", "lines": [{"code": "99213", "charge": "$150.00"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"EncID": "ENC-24001", "Chart No": "45821", "PatientName": "  jane   doe ", "DOB": "1984-03-07", "Gender": "f",
+     "Phone": "415-555-0134", "Ins": "Blue Shield of CA", "InsID": "XYZ-123456789", "DOS": "12/1/2026",
+     "RenderingNPI": "1928374655", "DxCodes": "E11.9 | i10", "Procedures": "99214 x1 @ $185; 83036 x1 @ 45.00",
+     "Location": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24005", "mrn": "60017", "patient_name": "Patel, Anika", "dob": "1988-05-19", "sex": "F",
+     "phone": "4155550111", "payer": "Aetna", "member_id": "W987654321", "date_of_service": "2026-12-03",
+     "rendering_npi": "1234567890", "diagnoses": "N39.0", "lines": [{"code": "99213", "charge": "120"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24006", "mrn": "60122", "patient_name": "Okafor, Chidi", "dob": "N/A", "sex": "M",
+     "phone": "", "payer": "Cigna", "member_id": "U11223344", "date_of_service": "2026-12-04",
+     "rendering_npi": "1543982767", "diagnoses": "XYZ", "lines": [{"code": "99212", "charge": "$95.00"}],
+     "facility": "Alder Creek - San Leandro"},
+
+    {"encounter_id": "ENC-24004", "mrn": "52210", "patient_name": "Chen, Wei", "dob": "1991-11-23", "sex": "M",
+     "phone": "510-555-0123", "payer": "United Healthcare", "member_id": "UHC998877", "date_of_service": "2026-12-03",
+     "rendering_npi": "1928374655", "diagnoses": "J06.9, R05.9", "lines": [{"code": "99214", "charge": "$165.00"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"EncID": "ENC-24007", "Chart No": "61003", "PatientName": "RIVERA, LUIS", "DOB": "02/29/1996", "Gender": "M",
+     "Phone": "(510) 555 0188", "Ins": "SELF PAY", "InsID": "", "DOS": "12/04/2026", "RenderingNPI": "1283746505",
+     "DxCodes": "S93.401A", "Procedures": "99203 x1 @ $210.00; 29540 x1 @ $65.00", "Location": "Alder Creek - San Leandro"},
+
+    {"encounter_id": "ENC-24008", "mrn": "61177", "patient_name": "Nguyen, Thao", "dob": "1975-08-02", "sex": "F",
+     "phone": "510.555.0142", "payer": "Golden Gate Community Health Plan", "member_id": "GGC-55102",
+     "date_of_service": "2026-12-04", "rendering_npi": "1765432103", "diagnoses": "E11.65",
+     "lines": [{"code": "99214", "charge": "$185.00"}], "facility": "Alder Creek - San Leandro"},
+
+    {"encounter_id": "ENC-24009", "mrn": "61240", "patient_name": "Brooks, Avery", "dob": "2001-01-15", "sex": "X",
+     "phone": "415 555 0177", "payer": "cigna", "member_id": "n/a", "date_of_service": "2026-12-05",
+     "rendering_npi": "1928374655", "diagnoses": "F41.1", "lines": [{"code": "90834", "charge": "$160.00"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24010", "mrn": "61301", "patient_name": "Kim, Daniel", "dob": "1969-10-30", "sex": "M",
+     "phone": "4155550190", "payer": "UHC", "member_id": "UHC445566", "date_of_service": "12/04/2062",
+     "rendering_npi": "1543982767", "diagnoses": "M25.561", "lines": [{"code": "99213", "charge": "$120.00"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"EncID": "ENC-24011", "Chart No": "61388", "PatientName": "GARCIA, SOFIA", "DOB": "11/12/2015", "Gender": "2",
+     "Phone": "415 555 0150 x12", "Ins": "MEDI-CAL", "InsID": "91234567a", "DOS": "12/05/2026",
+     "RenderingNPI": "1283746505", "DxCodes": "Z00.129", "Procedures": "99393 x1 @ $150.00; 90686 x1 @ $40.00",
+     "Location": "Alder Creek - San Leandro"},
+
+    {"EncID": "ENC-24012", "Chart No": "61420", "PatientName": "Williams, Grace", "DOB": "19900214", "Gender": "F",
+     "Phone": "+1 415 555 0166", "Ins": "CIGNA", "InsID": "U4455 6677", "DOS": "2026-12-08",
+     "RenderingNPI": "1765432103", "DxCodes": "Z00.00", "Procedures": "99396 x1 @ 260.5",
+     "Location": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24013", "mrn": "61502", "patient_name": "McDonald, Ian", "dob": "Jun 4, 1983", "sex": "male",
+     "phone": "555-01", "payer": "UHC", "member_id": "UHC771122", "date_of_service": "2026-12-08",
+     "rendering_npi": "1543982767", "diagnoses": "J30.9", "lines": [{"code": "99213", "charge": "$120.00"}],
+     "facility": "Alder Creek - Oakland"},
+
+    {"encounter_id": "ENC-24014", "mrn": "61555", "patient_name": "Johnson, Harold", "dob": "1944-12-19", "sex": "M",
+     "phone": "(510) 555-0105", "payer": "medicare", "member_id": "123-45-6789A", "date_of_service": "2026-12-09",
+     "rendering_npi": "1283746505", "diagnoses": "I48.91, Z79.01", "lines": [{"code": "99214", "charge": "$185.00"}, {"code": "93000", "charge": "$55.00"}],
+     "facility": "Alder Creek - San Leandro"}
+  ]
+}
