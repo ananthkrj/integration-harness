@@ -1,0 +1,32 @@
+# Syntra adapter: onboarding a multi-site ophthalmology group onto Syntra's AI pre-bill chart + claim review.
+company: Syntra
+vertical: Healthcare pre-bill coding review
+customer: Larkspur Eye Associates (synthetic)
+scenario: Day-1 onboarding of a multi-site ophthalmology group's unbilled encounters onto Syntra pre-bill review
+source_system: legacy ophthalmology EHR charge export
+record_noun: encounter
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [encounter_id]   # the EHR's encounter number
+
+platform:
+  name: Syntra pre-bill review (mock)
+  base_url: https://mock.syntra.invalid/v1
+  docs_note: >-
+    Syntra publishes no API (it connects to the practice's EHR, e.g. athenahealth, and returns findings to billers), so
+    writes are modeled as chart + claim review requests against a mock endpoint returning Green / Suggested / Red.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Slack
+  target: "#prebill-review"
+  live_env_var: SLACK_WEBHOOK_URL
+
+# Deterministic fault injection on the mock platform (seeded) to exercise retry paths.
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4

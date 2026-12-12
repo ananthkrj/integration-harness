@@ -1,0 +1,35 @@
+# Reflex adapter: onboarding an industrial distributor's legacy internal tools onto Reflex Cloud.
+company: Reflex
+vertical: Internal tools platform / app hosting
+customer: Corvane Industrial Supply (synthetic)
+scenario: Day-1 onboarding of an enterprise's legacy internal-tool inventory onto Reflex Cloud (migration wave 1)
+source_system: legacy CMDB internal-apps export
+record_noun: app
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [app_id]   # the customer's CMDB asset tag (Luhn check digit), stable across renames
+
+platform:
+  name: Reflex Cloud (mock)
+  base_url: https://mock.reflex.invalid/v1
+  docs_note: >-
+    Reflex has no public hosting REST API (deploys go through `reflex deploy` + cloud.yml), so writes are modeled as
+    cloud.yml-keyed deploy requests (regions, vmtype, strategy, include_db, hostname, secrets by name only) against
+    a mock endpoint.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: ServiceNow
+  target: "change_request · Reflex migration CAB"
+  # Mock delivery only: core's live client posts to a webhook URL, while the ServiceNow Table API needs
+  # instance credentials (OAuth / basic auth).
+  live_env_var: SERVICENOW_TOKEN
+
+# Deterministic fault injection on the mock platform (seeded) to exercise retry paths.
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4

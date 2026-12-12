@@ -1,0 +1,34 @@
+# Soren adapter: onboarding a litigation firm's pre-bill review onto a Soren-built OCG billing-review workflow.
+company: Soren
+vertical: Legal ops (law-firm billing)
+customer: Brackwater & Lune LLP (synthetic)
+scenario: Day-1 onboarding of a litigation firm's November pre-bills onto Soren's OCG billing-review workflow
+source_system: legacy time-and-billing export
+record_noun: pre-bill line   # logs pluralize with "s"
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [entry_id]   # the firm's time-entry number -> LEDES LINE_ITEM_NUMBER
+
+platform:
+  name: Soren pre-bill review (mock)
+  base_url: https://mock.soren.invalid/v1
+  docs_note: >-
+    Soren publishes no API (custom builds deployed in the customer's own environment), so writes are modeled as LEDES
+    1998B lines with ABA UTBMS codes posted to an illustrative in-tenant pre-bill review endpoint; billing-team tasks
+    use Clio Manage API v4 task fields.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Clio Manage
+  target: "Tasks · Billing Review"
+  # Mock delivery only: core's live client posts to a webhook URL, while Clio needs an OAuth bearer token.
+  live_env_var: CLIO_ACCESS_TOKEN
+
+# Deterministic fault injection on the mock platform (seeded) to exercise retry paths.
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4

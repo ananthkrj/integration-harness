@@ -1,0 +1,34 @@
+# Rational adapter: onboarding a food manufacturer's AP onto Rational's AI accounting employees.
+company: Rational
+vertical: AI accounting (AP / close)
+customer: Orrin Valley Foods, Inc. (synthetic)
+scenario: Day-1 onboarding of an enterprise AP team's November vendor bills onto Rational's invoice-intake-to-approval workflow
+source_system: legacy ERP AP export + AP inbox captures
+record_noun: invoice
+input_file: sample_dirty_input.json
+
+idempotency:
+  key_fields: [vendor_id, invoice_number]   # the AP duplicate-payment key: same vendor + same invoice number
+
+platform:
+  name: Rational AI accountant (mock)
+  base_url: https://mock.rational.invalid/v1
+  docs_note: >-
+    Rational publishes no API or named ERP connectors (it works from inboxes, exports and available APIs, with
+    posting and payment release behind a human gate), so writes are modeled as AP vendor-bill intake items against a
+    mock workflow endpoint that returns exceptions, a named reviewer and an audit trail.
+  rate_per_sec: 8
+  concurrency: 4
+
+downstream:
+  tool: Microsoft Teams
+  target: "#ap-exceptions"
+  # core's live delivery posts to $SLACK_WEBHOOK_URL for any webhook: set it to the Teams incoming-webhook URL.
+  live_env_var: SLACK_WEBHOOK_URL
+
+# Deterministic fault injection on the mock platform (seeded) to exercise retry paths.
+faults:
+  rate_limit: 0.18
+  unavailable: 0.12
+  commit_then_timeout: 0.12
+  retry_after_s: 0.4
